@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+hero-film/
+
+# Local tooling caches (regenerable, never commit)
+graft/
+.claude/
+.playwright-mcp/
+.ignore

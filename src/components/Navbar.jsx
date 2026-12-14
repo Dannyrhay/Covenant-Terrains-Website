@@ -1,101 +1,41 @@
 import { useState, useEffect } from "react";
 import { NavLink, useLocation } from "react-router-dom";
-import logoImage from '../assets/Navlogo2.png';
+import { FiArrowUpRight, FiMenu, FiX } from "react-icons/fi";
+import { NAV_ITEMS } from "../content/navigation";
+
+const logoImage = '/brand/emblem.svg';
 
 const HERO_PATHS = ["/", "/about", "/services", "/listings", "/contact"];
 
-const NAV_ITEMS = [
-  { name: 'HOME', path: '/' },
-  { name: 'ABOUT', path: '/about' },
-  { name: 'SERVICES', path: '/services' },
-  { name: 'PROJECTS', path: '/listings' },
-  { name: 'CONTACT', path: '/contact' },
-];
-
-// --- Icon Components ---
-const MenuIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-  </svg>
-);
-
-const CloseIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-  </svg>
-);
-
-const ArrowIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7M17 7H7M17 7V17" />
-  </svg>
-);
-
-const SCROLLED_HEADER = 'bg-white/95 backdrop-blur-sm shadow-md';
-const TRANSPARENT_HEADER = 'bg-transparent';
-const FIXED_HEADER = 'px-6 py-4 fixed w-full top-0 z-50 transition-all duration-300';
-const STICKY_HEADER = 'bg-white px-6 py-4 sticky top-0 z-50 shadow-md';
-
-const OVER_HERO_COLORS = {
-  logoTextColor: 'text-white',
-  navBgColor: 'bg-white/20 backdrop-blur-md',
-  navTextColor: 'text-white',
-  activeNavColor: 'text-white font-semibold',
-  mobileMenuBg: 'bg-white/20 backdrop-blur-md',
+const OVER_HERO = {
+  header: 'bg-transparent border-transparent',
+  brand: 'text-white',
+  tagline: 'text-white/70',
+  link: 'text-white/80 hover:text-white',
+  active: 'bg-white/20 text-white',
+  pill: 'bg-white/10 border-white/15 backdrop-blur-md',
+  menu: 'bg-white/10 border-white/20',
+  menuLink: 'text-white/80 hover:bg-white/10 hover:text-white',
+  menuActive: 'bg-white/20 text-white',
 };
 
-const DEFAULT_COLORS = {
-  logoTextColor: 'text-neutral-800',
-  navBgColor: 'bg-gray-100',
-  navTextColor: 'text-neutral-700',
-  activeNavColor: 'text-neutral-900 font-semibold',
-  mobileMenuBg: 'bg-gray-100',
+const ON_PAPER = {
+  // No backdrop blur here: it would stop the glass menu below from blurring the page.
+  header: 'bg-paper/95 border-forest/10',
+  brand: 'text-forest',
+  tagline: 'text-forest/60',
+  link: 'text-forest/70 hover:text-forest',
+  active: 'bg-forest text-paper',
+  pill: 'bg-forest/5 border-forest/10',
+  menu: 'bg-white/60 border-forest/10',
+  menuLink: 'text-forest/75 hover:bg-forest/5 hover:text-forest',
+  menuActive: 'bg-forest text-paper',
 };
 
-const HEADER_BY_STATE = {
-  sticky: STICKY_HEADER,
-  fixedTransparent: `${FIXED_HEADER} ${TRANSPARENT_HEADER}`,
-  fixedScrolled: `${FIXED_HEADER} ${SCROLLED_HEADER}`,
-};
-
-const getHeaderState = (hasFullScreenHero, isScrolled) => {
-  if (!hasFullScreenHero) return 'sticky';
-  if (isScrolled) return 'fixedScrolled';
-  return 'fixedTransparent';
-};
-
-const getNavColors = (hasFullScreenHero, isScrolled) => {
-  if (hasFullScreenHero && !isScrolled) return OVER_HERO_COLORS;
-  return DEFAULT_COLORS;
-};
-
-const NavbarLinks = ({ items, navTextColor, activeNavColor, linkClassName, onItemClick }) => (
-  items.map((item) => (
-    <NavLink
-      key={item.path}
-      to={item.path}
-      onClick={onItemClick}
-      className={({ isActive }) =>
-        `${linkClassName} ${
-          isActive
-            ? activeNavColor
-            : `${navTextColor} hover:text-[#8B7355]`
-        }`
-      }
-    >
-      {item.name}
-    </NavLink>
-  ))
-);
-
-const BookCallButton = ({ className, onClick }) => (
-  <NavLink
-    to="/contact"
-    onClick={onClick}
-    className={className}
-  >
-    Book a Call
-    <ArrowIcon />
+const BookCallButton = ({ className = '', onClick }) => (
+  <NavLink to="/contact" onClick={onClick}
+    className={`items-center justify-center gap-2 h-10 px-5 rounded-full bg-sand text-forest text-sm font-medium hover:bg-[#c09a6c] transition-colors ${className}`}>
+    Book a call <FiArrowUpRight className="size-4" aria-hidden="true" />
   </NavLink>
 );
 
@@ -105,86 +45,69 @@ const Navbar = () => {
   const location = useLocation();
 
   const hasFullScreenHero = HERO_PATHS.includes(location.pathname);
-  const headerClasses = HEADER_BY_STATE[getHeaderState(hasFullScreenHero, isScrolled)];
-  const {
-    logoTextColor,
-    navBgColor,
-    navTextColor,
-    activeNavColor,
-    mobileMenuBg,
-  } = getNavColors(hasFullScreenHero, isScrolled);
+  const colors = hasFullScreenHero && !isScrolled ? OVER_HERO : ON_PAPER;
+  const position = hasFullScreenHero ? 'fixed' : 'sticky';
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-
+    const handleScroll = () => setIsScrolled(window.scrollY > 50);
     if (hasFullScreenHero) {
+      handleScroll();
       window.addEventListener("scroll", handleScroll);
     } else {
       setIsScrolled(false);
     }
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
+    return () => window.removeEventListener("scroll", handleScroll);
   }, [hasFullScreenHero]);
 
   return (
-    <header className={headerClasses}>
-      <nav className="container mx-auto flex justify-between items-center">
-        <div className="flex-shrink-0">
-          <NavLink to="/" className="flex items-center gap-3">
-            <img src={logoImage} alt="Covenant Terrains Logo" className="h-12 w-auto" />
-            <div className={`hidden sm:block ${logoTextColor}`}>
-              <span className="text-lg font-bold tracking-wide">COVENANT TERRAINS</span>
-              <p className="text-[10px] tracking-widest opacity-80">"BUILDING WEALTH FROM THE GROUND UP"</p>
-            </div>
-          </NavLink>
-        </div>
+    <header className={`${position} top-0 z-50 w-full px-6 py-4 border-b transition-colors duration-300 ${colors.header}`}>
+      <nav className="container mx-auto flex justify-between items-center gap-6">
+        <NavLink to="/" aria-label="Covenant Terrains home" className="flex items-center gap-3 shrink-0">
+          <img src={logoImage} alt="" className="h-10 w-auto" />
+          <span className="hidden sm:block">
+            <span className={`block font-display text-lg font-semibold leading-tight ${colors.brand}`}>Covenant Terrains</span>
+            <span className={`block text-xs ${colors.tagline}`}>Building wealth from the ground up</span>
+          </span>
+        </NavLink>
 
-        <div className={`hidden lg:flex items-center ${navBgColor} rounded-full px-2 py-2`}>
-          <NavbarLinks
-            items={NAV_ITEMS}
-            navTextColor={navTextColor}
-            activeNavColor={activeNavColor}
-            linkClassName="px-6 py-2 text-sm tracking-wide transition-all duration-300 rounded-full"
-          />
+        <div className={`hidden lg:flex items-center gap-1 p-1 rounded-full border transition-colors duration-300 ${colors.pill}`}>
+          {NAV_ITEMS.map((item) => (
+            <NavLink key={item.path} to={item.path} end
+              className={({ isActive }) => `px-5 py-2 rounded-full text-sm transition-colors ${isActive
+                ? `${colors.active} font-medium`
+                : colors.link}`}>
+              {item.name}
+            </NavLink>
+          ))}
         </div>
 
         <div className="flex items-center gap-4">
-          <BookCallButton
-            className="hidden lg:flex items-center bg-[#8B7355] text-white px-6 py-3 rounded-full text-sm font-medium tracking-wide hover:opacity-90 transition-all duration-300"
-          />
-
+          <BookCallButton className="hidden lg:inline-flex" />
           <button
+            aria-label={showMenu ? "Close navigation" : "Open navigation"}
+            aria-expanded={showMenu}
+            aria-controls="ct-mobile-navigation"
             onClick={() => setShowMenu((prev) => !prev)}
-            className={`lg:hidden p-2 ${logoTextColor}`}
+            className={`lg:hidden p-2 ${colors.brand}`}
           >
-            {showMenu ? <CloseIcon /> : <MenuIcon />}
+            {showMenu ? <FiX className="size-6" /> : <FiMenu className="size-6" />}
           </button>
         </div>
       </nav>
 
-      <div
-        className={`lg:hidden overflow-hidden transition-all duration-500 ease-in-out ${
-          showMenu ? 'max-h-screen opacity-100 mt-4' : 'max-h-0 opacity-0'
+      <div id="ct-mobile-navigation" inert={!showMenu}
+        className={`lg:hidden absolute inset-x-4 top-full mt-2 rounded-xl border p-4 shadow-lg backdrop-blur-xl backdrop-saturate-150 transition-[opacity,transform] duration-200 ${colors.menu} ${
+          showMenu ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-1 pointer-events-none'
         }`}
       >
-        <div className={`flex flex-col items-center space-y-2 rounded-2xl p-6 ${mobileMenuBg}`}>
-          <NavbarLinks
-            items={NAV_ITEMS}
-            navTextColor={navTextColor}
-            activeNavColor={activeNavColor}
-            linkClassName="w-full text-center py-3 text-sm tracking-wide transition-all duration-300 rounded-full"
-            onItemClick={() => setShowMenu(false)}
-          />
-
-          <BookCallButton
-            onClick={() => setShowMenu(false)}
-            className="flex items-center justify-center w-full bg-[#8B7355] text-white px-6 py-3 rounded-full text-sm font-medium tracking-wide mt-4"
-          />
-        </div>
+        {NAV_ITEMS.map((item) => (
+          <NavLink key={item.path} to={item.path} end onClick={() => setShowMenu(false)}
+            className={({ isActive }) => `block rounded-full px-4 py-3 text-center text-sm transition-colors ${isActive
+              ? `${colors.menuActive} font-medium` : colors.menuLink}`}>
+            {item.name}
+          </NavLink>
+        ))}
+        <BookCallButton onClick={() => setShowMenu(false)} className="flex w-full mt-4" />
       </div>
     </header>
   );

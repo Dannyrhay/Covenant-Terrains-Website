@@ -3,14 +3,83 @@
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/src/assets/Navlogo.png" />
+  <link rel="icon" type="image/svg+xml" href="/brand/emblem.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Montserrat:wght@500;600&display=swap" />
+  <link rel="stylesheet" href="/estate-intro.css" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description"
     content="Discover premium real estate in Ghana — luxury homes, land, and investment properties. Covenant Terrains offers expert property consulting and development." />
   <title>Covenant Terrains — Building Wealth From The Ground Up</title>
+  <!-- Static so link previews work: WhatsApp, Facebook and LinkedIn do not run JavaScript. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Covenant Terrains" />
+  <meta property="og:title" content="Covenant Terrains — Building Wealth From The Ground Up" />
+  <meta property="og:description" content="Homes and land in planned developments across Ghana, starting with Obsidian in Accra." />
+  <meta property="og:url" content="https://covenantterrains.com/" />
+  <meta property="og:image" content="https://covenantterrains.com/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0f1f1a" />
 </head>
 
 <body>
+  <dialog id="estate-intro" aria-labelledby="estate-intro-title">
+    <div class="intro-stage" tabindex="-1" autofocus>
+      <form method="dialog" class="intro-skip"><button>Skip intro</button></form>
+
+      <div class="intro-lockup">
+        <svg class="intro-emblem" viewBox="0 0 260 300" fill="none" aria-hidden="true">
+          <g class="e-land">
+            <path fill="#ae8b61" d="M56 171Q115 163 157 185L148 190Q125 200 107 201Q78 192 56 171Z"/>
+            <path fill="#ae8b61" d="M72 170Q140 155 185 173L160 182Q115 168 72 170Z"/>
+            <path fill="#ae8b61" d="M71 198Q120 215 160 212Q205 202 237 200L207 242Q120 245 71 198Z"/>
+            <path fill="#10453b" d="M115 207Q190 170 245 164L240 193Q175 195 115 207Z"/>
+          </g>
+          <g class="e-towers" stroke="#ae8b61" stroke-width="6">
+            <path style="--i:0" d="M75 166V148L84 140V166"/>
+            <path style="--i:1" d="M92 166V127L102 117V166"/>
+            <path style="--i:2" d="M110 166V83L135 58V166M120 166V80M128 166V72"/>
+            <path style="--i:3" d="M144 166V75L153 84V100L171 119V166"/>
+          </g>
+          <path class="e-shield" pathLength="1" stroke="#10453b" stroke-width="32" d="M219 46Q138-4 25 58L35 170Q45 235 130 273L190 249"/>
+          <path class="e-leaf" fill="#10453b" d="M250 49L245 92L218 91Q205 88 207 78Q209 68 218 64Z"/>
+        </svg>
+        <h2 class="intro-word" id="estate-intro-title" aria-label="Covenant Terrains"><span aria-hidden="true"><i style="--i:0">C</i><i style="--i:1">o</i><i style="--i:2">v</i><i style="--i:3">e</i><i style="--i:4">n</i><i style="--i:5">a</i><i style="--i:6">n</i><i style="--i:7">t</i></span></h2>
+        <p class="intro-sub" aria-hidden="true">Terrains</p>
+        <p class="intro-motto">Building Wealth From The Ground Up</p>
+      </div>
+
+      <svg class="intro-land" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+        <g class="l-city" fill="#dcd8cf">
+          <rect style="--i:0" x="70" y="0" width="38" height="270"/><rect style="--i:1" x="114" y="35" width="26" height="235"/><rect style="--i:2" x="146" y="70" width="20" height="200"/>
+          <rect style="--i:1" x="1252" y="50" width="26" height="220"/><rect style="--i:0" x="1284" y="0" width="42" height="270"/><rect style="--i:2" x="1332" y="30" width="28" height="240"/>
+        </g>
+        <g class="l-band" style="--i:0"><path fill="#c99a63" d="M0 150C180 80 340 60 500 115S800 95 980 105S1300 140 1440 120V320H0Z"/></g>
+        <g class="l-band" style="--i:1"><path class="l-drift" fill="#10453b" d="M-80 205C200 150 420 165 640 205S1100 150 1520 160V320H-80Z"/></g>
+        <g class="l-band" style="--i:2"><path fill="#b98a55" d="M0 245C260 215 520 255 760 242S1200 205 1440 232V320H0Z"/></g>
+        <g class="l-band" style="--i:3"><path class="l-drift" fill="#0b3a31" d="M-80 290C300 262 640 300 900 290S1300 268 1520 278V320H-80Z"/></g>
+      </svg>
+    </div>
+  </dialog>
+  <script>
+    // Put the entrance on screen while the application bundle is still loading.
+    const opening = document.getElementById('estate-intro');
+    if (location.pathname === '/' && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      opening.showModal();
+      opening.dataset.started = String(performance.now());
+      const fallback = setTimeout(() => opening.close(), 5500);
+      opening.addEventListener('close', () => clearTimeout(fallback), { once: true });
+    }
+  </script>
+
+  <!-- Netlify Forms detects forms in the deployed HTML; this hidden twin registers the React contact form. -->
+  <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <input name="name" /><input name="email" /><textarea name="message"></textarea><input name="bot-field" />
+  </form>
+
   <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>
 </body>

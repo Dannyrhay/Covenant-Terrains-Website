@@ -1,19 +1,18 @@
-import { Outlet, useLocation } from "react-router-dom";
+import { Outlet, ScrollRestoration, useLocation } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
 const RootLayout = () => {
   const location = useLocation();
-  const heroPaths = ["/", "/about", "/services", "/listings", "/contact"];
-  const hasFullScreenHero = heroPaths.includes(location.pathname);
 
   return (
-    <div className="font-sans bg-gray-50">
+    <div className="font-sans bg-paper">
       <Navbar />
-      <main className={hasFullScreenHero ? 'relative' : 'pt-24'}>
-        <Outlet />
+      <main className="relative">
+        <div key={location.pathname} className="ct-route-enter"><Outlet /></div>
       </main>
       <Footer />
+      <ScrollRestoration />
     </div>
   );
 };
