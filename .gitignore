@@ -25,7 +25,7 @@ dist-ssr
 hero-film/
 
 # Local tooling caches (regenerable, never commit)
-graft/
+/graft/
 .claude/
 .playwright-mcp/
 .ignore
