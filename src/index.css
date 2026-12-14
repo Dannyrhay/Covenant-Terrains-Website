@@ -73,9 +73,24 @@
 .ct-mission p,.ct-about-story p,.ct-about-story dd {line-height:1.75;max-width:58ch}
 .ct-mission .ct-text-action {margin-top:1rem;color:var(--ct-bronze);text-decoration:underline}
 .ct-about-story {display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,7vw,7rem)}
-.ct-about-story h2 {font-size:clamp(2rem,3.7vw,3.8rem)}
 .ct-about-story h3 {font:1.45rem Georgia,serif;margin-top:2rem}
-.ct-about-story dl>div {margin-top:1.1rem}.ct-about-story dt {font-weight:600}.ct-about-story dd {color:#4d534e}
+/* Values: retractable cards (shadcn-style accordion on native <details>) */
+.ct-values {display:grid;gap:.75rem;margin-top:1.5rem}
+.ct-values details {border:1px solid var(--ct-line);border-radius:1rem;background:#fffefa;transition:background-color .2s,border-color .2s}
+.ct-values details[open] {background:white;border-color:#0f1f1a2e}
+.ct-values summary {display:grid;grid-template-columns:1.75rem 1fr auto;align-items:center;column-gap:.75rem;padding:1.25rem 1.5rem;cursor:pointer;list-style:none;font:1.25rem/1.3 Georgia,serif;color:var(--ct-ink)}
+.ct-values summary::-webkit-details-marker {display:none}
+.ct-values summary span {font:500 .8rem/1 Montserrat,sans-serif;color:#0f1f1a80;font-variant-numeric:tabular-nums}
+.ct-values summary svg {width:18px;height:18px;color:#0f1f1a99;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.ct-values details[open] summary svg {transform:rotate(180deg)}
+.ct-values summary:focus-visible {outline:2px solid var(--ct-bronze);outline-offset:2px;border-radius:1rem}
+.ct-values details p {margin:0;padding:0 1.5rem 1.25rem 4rem}
+@supports (interpolate-size:allow-keywords) {
+  .ct-values {interpolate-size:allow-keywords}
+  .ct-values details::details-content {block-size:0;overflow:hidden;transition:block-size .3s cubic-bezier(.16,1,.3,1),content-visibility .3s allow-discrete}
+  .ct-values details[open]::details-content {block-size:auto}
+}
+@media(prefers-reduced-motion:reduce){.ct-values *,.ct-values details::details-content{transition:none!important}}
 .ct-directory {background:#fffefa}
 .ct-team-group {display:grid;grid-template-columns:minmax(9rem,1fr) minmax(0,3fr);gap:1rem;border-top:1px solid var(--ct-line);padding:clamp(1.4rem,3vw,2.6rem) 0}
 .ct-team-group:first-of-type {margin-top:2rem}

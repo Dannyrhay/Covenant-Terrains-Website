@@ -1,13 +1,9 @@
 import { useRef, useState } from 'react';
 import SEO from '../components/SEO';
 import aboutImage from '../assets/images/about.webp';
+import { FiChevronDown } from 'react-icons/fi';
 import { team } from '../content/development';
-
-const values = [
-  ['Honesty and transparency', 'We communicate openly about our work and the decisions behind it.'],
-  ['Commitment to quality', 'We consider how each design choice will serve the people who live there.'],
-  ['Dedicated partnership', 'We work closely with our partners throughout the development process.'],
-];
+import { MISSION, BEGINNINGS, VALUES } from '../content/about';
 
 export default function About() {
   const portraitDialog = useRef(null);
@@ -23,9 +19,16 @@ export default function About() {
       <h1>Our Legacy</h1>
     </section>
     <section className="ct-about-story ct-section">
-      <div><h2>Our mission</h2><p>We design residential spaces with respect for the landscape and the communities that will call them home.</p>
-        <h3>Our beginnings</h3><p>Obsidian is our first project. Its block plan brings the Affordable, Midrange and Luxury home designs into one residential development.</p></div>
-      <div><h2>Our values</h2><dl>{values.map(([title, text]) => <div key={title}><dt>{title}</dt><dd>{text}</dd></div>)}</dl></div>
+      <div><h2>Our mission</h2><p>{MISSION}</p>
+        <h3>Our beginnings</h3><p>{BEGINNINGS}</p></div>
+      <div><h2>Our values</h2>
+        {/* Native details/summary: keyboard and screen-reader support built in; name= keeps one card open at a time */}
+        <div className="ct-values">{VALUES.map(([title, text], i) =>
+          <details key={title} name="values" open={i === 0}>
+            <summary><span>{String(i + 1).padStart(2, '0')}</span>{title}<FiChevronDown aria-hidden="true" /></summary>
+            <p>{text}</p>
+          </details>)}
+        </div></div>
     </section>
     <section className="ct-directory ct-section" aria-labelledby="team-heading">
       <h2 id="team-heading">Meet the team</h2>

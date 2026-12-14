@@ -1,6 +1,9 @@
 import kevinPortrait from '../assets/images/CEO2.jpeg';
 import ursulaPortrait from '../assets/images/projectMan.jpeg';
-import kellyPortrait from '../assets/images/e1.webp';
+import stanleyPortrait from '../assets/images/team/stanley.webp';
+import elijahPortrait from '../assets/images/team/elijah.webp';
+import danielPortrait from '../assets/images/team/daniel.webp';
+import kellyPortrait from '../assets/images/team/kelly.webp';
 
 export const ranges = [
   { id: 'affordable', name: 'Affordable homes', description: 'Warm terracotta frames define the paired balconies and give the street a continuous rhythm.', views: [['affordable-front','Front elevation'], ['affordable-street','Street view']] },
@@ -13,11 +16,11 @@ export const mediaUrl = (id, suffix) => import.meta.env.BASE_URL + 'development/
 
 export const team = [
   { name: 'Kevin David Arko Asante', role: 'CEO', group: 'Leadership', photo: kevinPortrait },
-  { name: 'Stanley Obeng Twene', role: 'COO', group: 'Leadership' },
-  { name: 'Elijah Opoku', role: 'CFO', group: 'Leadership' },
+  { name: 'Stanley Obeng Twene', role: 'COO', group: 'Leadership', photo: stanleyPortrait },
+  { name: 'Elijah Opoku', role: 'CFO', group: 'Leadership', photo: elijahPortrait },
   { name: 'Samuel Kola', role: 'Senior Project Manager', group: 'Project delivery' },
   { name: 'Ursula Konings', role: 'Junior Project Manager', group: 'Project delivery', photo: ursulaPortrait },
-  { name: 'Daniel Oppong-boah', role: 'Procurement Officer', group: 'Project delivery' },
+  { name: 'Daniel Oppong-Boah', role: 'Procurement Officer', group: 'Project delivery', photo: danielPortrait },
   { name: 'Elizabeth Mensah', role: 'Head of Marketing and Research', group: 'Marketing and administration' },
-  { name: 'Kelly Bubune', role: 'Secretary', group: 'Marketing and administration', photo: kellyPortrait },
+  { name: 'Kelly Bubuney', role: 'Secretary', group: 'Marketing and administration', photo: kellyPortrait },
 ];
