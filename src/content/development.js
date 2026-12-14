@@ -4,6 +4,7 @@ import stanleyPortrait from '../assets/images/team/stanley.webp';
 import elijahPortrait from '../assets/images/team/elijah.webp';
 import danielPortrait from '../assets/images/team/daniel.webp';
 import kellyPortrait from '../assets/images/team/kelly.webp';
+import elizabethPortrait from '../assets/images/team/elizabeth.webp';
 
 export const ranges = [
   { id: 'affordable', name: 'Affordable homes', description: 'Warm terracotta frames define the paired balconies and give the street a continuous rhythm.', views: [['affordable-front','Front elevation'], ['affordable-street','Street view']] },
@@ -21,6 +22,6 @@ export const team = [
   { name: 'Samuel Kola', role: 'Senior Project Manager', group: 'Project delivery' },
   { name: 'Ursula Konings', role: 'Junior Project Manager', group: 'Project delivery', photo: ursulaPortrait },
   { name: 'Daniel Oppong-Boah', role: 'Procurement Officer', group: 'Project delivery', photo: danielPortrait },
-  { name: 'Elizabeth Mensah', role: 'Head of Marketing and Research', group: 'Marketing and administration' },
+  { name: 'Elizabeth Lartey-Mensah', role: 'Head of Marketing and Research', group: 'Marketing and administration', photo: elizabethPortrait },
   { name: 'Kelly Bubuney', role: 'Secretary', group: 'Marketing and administration', photo: kellyPortrait },
 ];
