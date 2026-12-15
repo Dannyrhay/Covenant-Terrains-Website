@@ -17,7 +17,7 @@ export default function Privacy() {
     <article className="container mx-auto px-6 md:px-8 lg:px-16 pt-32 pb-20 max-w-3xl">
       <SEO title="Privacy policy" description="How Covenant Terrains collects and uses personal information through this website." path="/privacy" />
       <h1 className="font-serif text-4xl md:text-6xl text-forest">Privacy policy</h1>
-      <p className="mt-4 text-sm text-forest/50">Last updated {UPDATED}</p>
+      <p className="mt-4 text-sm text-forest/70">Last updated {UPDATED}</p>
 
       <Section title="Who we are">
         <p>Covenant Terrains is a real estate company based in {CONTACT.place}. We are responsible for the personal information collected through this website. You can reach us at {email}.</p>
@@ -35,9 +35,7 @@ export default function Privacy() {
       <Section title="Services that handle your data">
         <ul className="list-disc pl-5 space-y-2">
           <li><strong className="font-medium text-forest">Netlify</strong> hosts this website and stores contact form messages. Like most web hosts, it records technical data such as IP addresses to deliver the site and keep it secure.</li>
-          <li><strong className="font-medium text-forest">Google Fonts</strong> supplies the typefaces, so your browser connects to Google when a page loads.</li>
           <li><strong className="font-medium text-forest">Google Maps</strong> shows our location on the home and contact pages. Google may set cookies when the map loads.</li>
-          <li><strong className="font-medium text-forest">Cloudinary</strong> delivers some images.</li>
         </ul>
         <p>These providers may process data outside Ghana. Each has its own privacy policy.</p>
       </Section>

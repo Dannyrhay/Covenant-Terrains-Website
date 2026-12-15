@@ -23,7 +23,7 @@ const ON_PAPER = {
   // No backdrop blur here: it would stop the glass menu below from blurring the page.
   header: 'bg-paper/95 border-forest/10',
   brand: 'text-forest',
-  tagline: 'text-forest/60',
+  tagline: 'text-forest/70',
   link: 'text-forest/70 hover:text-forest',
   active: 'bg-forest text-paper',
   pill: 'bg-forest/5 border-forest/10',
@@ -63,7 +63,7 @@ const Navbar = () => {
     <header className={`${position} top-0 z-50 w-full px-6 py-4 border-b transition-colors duration-300 ${colors.header}`}>
       <nav className="container mx-auto flex justify-between items-center gap-6">
         <NavLink to="/" aria-label="Covenant Terrains home" className="flex items-center gap-3 shrink-0">
-          <img src={logoImage} alt="" className="h-10 w-auto" />
+          <img src={logoImage} alt="" width="260" height="300" className="h-10 w-auto" />
           <span className="hidden sm:block">
             <span className={`block font-display text-lg font-semibold leading-tight ${colors.brand}`}>Covenant Terrains</span>
             <span className={`block text-xs ${colors.tagline}`}>Building wealth from the ground up</span>

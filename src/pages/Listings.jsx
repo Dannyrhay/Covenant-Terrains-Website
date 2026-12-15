@@ -1,5 +1,6 @@
 import { FiExternalLink } from 'react-icons/fi';
 import projectHero from '../assets/images/projects-hero.webp';
+import projectHeroSmall from '../assets/images/projects-hero-800.webp';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ranges, blockPlan, mediaUrl } from '../content/development';
 import ProjectImage from '../components/ProjectImage';
@@ -11,7 +12,7 @@ export default function Listings() {
   const views = range?.views ?? [blockPlan];
   return <><SEO title="Obsidian | Projects" description="Browse the block plan and architectural visualisations for the Obsidian development." path="/listings" />
     <header className="ct-photo-hero">
-      <img src={projectHero} alt="A street of Midrange homes at Obsidian, architectural visualisation" fetchPriority="high" />
+      <img src={projectHero} srcSet={`${projectHeroSmall} 800w, ${projectHero} 2400w`} sizes="100vw" alt="A street of Midrange homes at Obsidian, architectural visualisation" fetchPriority="high" />
       <h1>Projects &amp; Properties</h1>
     </header>
     <section className="ct-section ct-gallery">

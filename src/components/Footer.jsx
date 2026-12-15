@@ -30,7 +30,7 @@ const Footer = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr] gap-12">
             <div>
               <Link to="/" className="inline-flex items-center gap-4">
-                <img src="/brand/emblem.svg" alt="" className="h-14 w-auto" />
+                <img src="/brand/emblem.svg" alt="" width="260" height="300" className="h-14 w-auto" />
                 <span>
                   <span className="block font-display text-2xl font-semibold leading-tight">Covenant Terrains</span>
                   <span className="block text-sm text-white/60 mt-1">Building wealth from the ground up</span>

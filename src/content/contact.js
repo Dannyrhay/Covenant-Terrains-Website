@@ -7,9 +7,8 @@ export const CONTACT = {
 };
 
 export const SOCIAL_LINKS = [
-  ['Facebook', 'https://facebook.com'],
-  ['Instagram', 'https://instagram.com'],
-  ['X', 'https://x.com'],
+  ['Instagram', 'https://www.instagram.com/covenant_terrains/'],
+  ['TikTok', 'https://www.tiktok.com/@covenant.terrains'],
 ];
 
 export const telHref = phone => `tel:${phone.replace(/\s/g, '')}`;

@@ -2,6 +2,9 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { CONTACT, telHref } from '../content/contact';
+import contactHero from '../assets/images/contact-hero.webp';
+import contactHeroSmall from '../assets/images/contact-hero-800.webp';
+
 
 const fieldClass = 'w-full rounded-xl border border-forest/15 bg-white px-4 py-3 text-forest placeholder:text-forest/40 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 transition-colors';
 
@@ -32,8 +35,8 @@ const Contact = () => {
       <SEO title="Contact" description="Get in touch with Covenant Terrains about Obsidian, land or our property services." path="/contact" />
 
       <header className="ct-photo-hero">
-        {/* Original contact image; f_auto,q_auto,w_1920 asks Cloudinary for a resized WebP/AVIF of the same file */}
-        <img src="https://res.cloudinary.com/dmofiy1up/image/upload/f_auto,q_auto,w_1920/v1771283834/vecteezy_contact-us-business-concept-idea_4963818_1_ivkcke.jpg" alt="" fetchPriority="high" />
+        {/* Original contact image, self-hosted: a separate image host was slowing first paint on phones */}
+        <img src={contactHero} srcSet={`${contactHeroSmall} 800w, ${contactHero} 1920w`} sizes="100vw" alt="" fetchPriority="high" />
         {/* The photo already reads "Contact us"; keep the heading for screen readers and search only */}
         <h1 className="sr-only">Contact us</h1>
       </header>
@@ -63,7 +66,7 @@ const Contact = () => {
                 className="inline-flex items-center justify-center h-12 px-8 rounded-full bg-forest text-paper font-medium hover:bg-brand disabled:opacity-60 transition-colors">
                 {status === 'sending' ? 'Sending…' : 'Send message'}
               </button>
-              <p className="text-sm text-forest/60">We use your details only to reply. See our <Link className="underline underline-offset-4 hover:text-brand" to="/privacy">privacy policy</Link>.</p>
+              <p className="text-sm text-forest/70">We use your details only to reply. See our <Link className="underline underline-offset-4 hover:text-brand" to="/privacy">privacy policy</Link>.</p>
               <p role="status" className="text-sm min-h-5">
                 {status === 'sent' && <span className="text-brand">Thank you, your message has been sent. We will reply by email.</span>}
                 {status === 'error' && <span className="text-red-700">Your message could not be sent. Please email us at <a className="underline" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.</span>}
@@ -75,9 +78,9 @@ const Contact = () => {
             <div>
               <h2 className="font-serif text-2xl text-forest">Visit or call</h2>
               <dl className="mt-4 space-y-3 text-forest/80">
-                <div><dt className="text-sm text-forest/50">Office</dt><dd>{CONTACT.place}</dd></div>
-                <div><dt className="text-sm text-forest/50">Email</dt><dd><a className="hover:text-brand underline underline-offset-4" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></dd></div>
-                <div><dt className="text-sm text-forest/50">Phone</dt><dd><a className="hover:text-brand underline underline-offset-4 tabular-nums" href={telHref(CONTACT.phone)}>{CONTACT.phone}</a></dd></div>
+                <div><dt className="text-sm text-forest/70">Office</dt><dd>{CONTACT.place}</dd></div>
+                <div><dt className="text-sm text-forest/70">Email</dt><dd><a className="hover:text-brand underline underline-offset-4" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></dd></div>
+                <div><dt className="text-sm text-forest/70">Phone</dt><dd><a className="hover:text-brand underline underline-offset-4 tabular-nums" href={telHref(CONTACT.phone)}>{CONTACT.phone}</a></dd></div>
               </dl>
             </div>
             <div className="h-56 md:h-64 rounded-2xl overflow-hidden">
